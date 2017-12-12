@@ -35,7 +35,7 @@
 Summary:        High-performance, full-featured text search engine
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        4.8.0
-Release:        6.8%{?dist}
+Release:        6.9%{?dist}
 Epoch:          0
 License:        ASL 2.0
 URL:            http://lucene.apache.org/
@@ -50,6 +50,7 @@ Source5:        ivy-conf.xml
 
 Patch0:         0001-disable-ivy-settings.patch
 Patch1:         0001-dependency-generation.patch
+Patch2:         0001-SOLR-11477-Disallow-resolving-of-external-entities-i.patch
 
 BuildRequires:  git
 BuildRequires:  %{?scl_prefix}ant
@@ -216,6 +217,7 @@ set -e -x
 %setup -q -n %{pkg_name}-%{version}
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 %else
 %autosetup -n %{pkg_name}-%{version} -S git
 %endif
@@ -367,6 +369,9 @@ set -e -x
 %doc LICENSE.txt
 
 %changelog
+* Fri Oct 27 2017 Michael Simacek <msimacek@redhat.com> - 0:4.8.0-6.9
+- Backport fix for CVE-2017-12629
+
 * Wed Nov 16 2016 Mat Booth <mat.booth@redhat.com> - 0:4.8.0-6.8
 - Be more strict with versions in require-bundle directives
 - Resolves: rhbz#1395709
